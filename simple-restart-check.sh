@@ -22,11 +22,12 @@
 # See below for a list of 'ignore patterns', for which we don't care if they are marked as "(deleted)"
 
 readonly ignore_patterns=(
-	"/dev/*"         # device files
-	"/run/*"         # temporary run-time files
+	"/dev/*"             # device files
+	"/run/*"             # temporary run-time files
 	"/var/run/*"
-	"/memfd:*"       # temporary memory files, e.g. from a JIT compiler
-	"/tmp/.gl*"      # temporary OpenGL (?) files, e.g. /tmp/.glWSsluM
+	"/memfd:*"           # temporary memory files, e.g. from a JIT compiler
+	"/tmp/.gl*"          # temporary OpenGL (?) files, e.g. /tmp/.glWSsluM
+	"/tmp/jffi[0-9]*.so" # temporary Java Foreign Function Interface files
 )
 
 readonly c_name="\e[0;35m"    # color used for process name output
