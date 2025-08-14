@@ -44,6 +44,7 @@ set -o pipefail
 
 pids=() # PIDs to check
 verbose="" # whether to print outdated library names if there are more than 1 for a process
+progress="1" # whether to print progress
 fullpath="" # whether to print the full path of libraries or just the filename
 use_color="" # wether to use colored output
 # if we output to a terminal, use color
@@ -81,7 +82,7 @@ function warn {
 	printf "$(cstr "Warning" "${c_warn}"): %s\n" "${*}" 1>&2
 }
 
-while getopts ":p:vfc:h" opt
+while getopts ":p:vfqc:h" opt
 do
 	case "${opt}" in
 		p)
@@ -89,6 +90,7 @@ do
 			pids+=("${OPTARG}")
 			;;
 		v) verbose="1" ;;
+		q) progress="" ;;
 		f) fullpath="1" ;;
 		c)
 			case "${OPTARG}" in
@@ -107,6 +109,7 @@ do
 				           times, in which case all explicitly given processes are checked.
 				  -v       List all outdated libraries for each process.
 				  -f       Show full library path instead of just the filename.
+				  -q       Don't print progress output
 				  -c 0|1   Whether to use colors in output. If not supplied, colored output is
 				           enabled if stdout goes to a terminal.
 				  -h       Print this help message and exit.
@@ -183,7 +186,7 @@ function print_process_name {
 # Main part: check all PIDs in ${pids}
 for (( i=0; i<${#pids[@]}; i++ ))
 do
-	printf "[%d/%d]\r" "$((i+1))" "${#pids[@]}" 1>&2
+	[[ -n "${progress}" ]] && printf "[%d/%d]\r" "$((i+1))" "${#pids[@]}" 1>&2
 	pid="${pids[i]}"
 
 	# skip this PID if process is already terminated

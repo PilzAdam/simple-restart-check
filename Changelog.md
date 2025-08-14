@@ -4,7 +4,11 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 <!-- this changelog is based on https://keepachangelog.com/en/1.0.0/ -->
 
-<!-- ## [Unreleased] -->
+## [Unreleased]
+
+### Added
+
+* Option `-q` to silence progress output
 
 ## [1.0.0] - 2020-07-15
 
